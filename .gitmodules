@@ -1,0 +1,9 @@
+[submodule "frontend"]
+	path = frontend
+	url = https://github.com/AnvithPabba/GTO-Poker-Daily-Spots-Front-End.git
+[submodule "backend"]
+	path = backend
+	url = https://github.com/AnvithPabba/GTO-Poker-Daily-Spots-Back-End.git
+[submodule "database"]
+	path = database
+	url = https://github.com/AnvithPabba/GTO-Poker-Daily-Spots-DB.git
