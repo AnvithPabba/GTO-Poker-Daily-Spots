@@ -59,18 +59,27 @@ VERIFY_BASE_URL=http://127.0.0.1:4273 node scripts/verify-flow.mjs
 
 ```mermaid
 flowchart LR
-    Browser[Browser] --> Frontend[Frontend / Nginx]
-    Frontend --> API[Express API]
-    API --> PG[(PostgreSQL)]
-    Worker[Queue worker] --> PG
-    DB[Database migrations + snapshot] --> PG
+    Browser[Browser] --> Frontend
 
-    subgraph Git submodules
-      Frontend
-      API
-      Worker
-      DB
+    subgraph FrontendRepo[Front-End submodule]
+      Frontend[Frontend / Nginx]
     end
+
+    subgraph BackendRepo[Back-End submodule]
+      API[Express API]
+      Worker[Queue worker]
+    end
+
+    subgraph DatabaseRepo[DB submodule]
+      Migrations[Prisma migrations]
+      Snapshot[Validated demo snapshot]
+    end
+
+    Frontend -->|/api/v1| API
+    API --> PG[(PostgreSQL)]
+    Worker --> PG
+    Migrations --> PG
+    Snapshot --> PG
 ```
 
 The browser receives only `SpotVersion.publicPayload`. Server-side scoring reads `privateSolutionPayload` directly from PostgreSQL after a valid attempt is submitted.
