@@ -10,6 +10,17 @@ This repository is the deployment assembly. Application source remains independe
 
 It intentionally does not include TexasSolver, parsing code, raw solver output, credentials, or visitor data.
 
+## Product tour
+
+These screenshots use the repository's deterministic synthetic demo—no
+production solutions, accounts, or visitor data are included.
+
+| Daily home | Solver-backed decision |
+| --- | --- |
+| ![Poker Daily homepage showing today's progress and play action](docs/screenshots/home.png) | ![Poker challenge with hand history, table, cards, and strategy inputs](docs/screenshots/challenge.png) |
+| **13×13 exact-hand selector** | **Scored result** |
+| ![Thirteen by thirteen poker range selector for adding an exact hand](docs/screenshots/range-selector.png) | ![Attempt result with score, submitted range, and action comparison](docs/screenshots/results.png) |
+
 ## Run the entire application
 
 Requirements: Git, Docker Desktop, and Node.js 22+.
@@ -83,17 +94,6 @@ flowchart LR
 ```
 
 The browser receives only `SpotVersion.publicPayload`. Server-side scoring reads `privateSolutionPayload` directly from PostgreSQL after a valid attempt is submitted.
-
-### Product tour
-
-These screenshots use the repository's deterministic synthetic demo—no
-production solutions, accounts, or visitor data are included.
-
-| Daily home | Solver-backed decision |
-| --- | --- |
-| ![Poker Daily homepage showing today's progress and play action](docs/screenshots/home.png) | ![Poker challenge with hand history, table, cards, and strategy inputs](docs/screenshots/challenge.png) |
-| **13×13 exact-hand selector** | **Scored result** |
-| ![Thirteen by thirteen poker range selector for adding an exact hand](docs/screenshots/range-selector.png) | ![Attempt result with score, submitted range, and action comparison](docs/screenshots/results.png) |
 
 ## Update components
 
